@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhumi ❤️ Aniket</title>
+
+<!-- Handwriting + Cute Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff4d6d,#ffb3c6,#ffe0ea);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Quicksand',sans-serif;
+}
+
+/* BACKGROUND HEARTS */
+.bg span{
+    position:absolute;
+    bottom:-10vh;
+    font-size:28px;
+    opacity:0.25;
+    animation:float 14s linear infinite;
+}
+@keyframes float{
+    to{transform:translateY(-120vh)}
+}
+
+/* ENVELOPE */
+.envelope{
+    width:280px;
+    height:180px;
+    background:#e60026;
+    border-radius:14px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:52px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{box-shadow:0 0 20px rgba(255,255,255,0.4)}
+    to{box-shadow:0 0 40px rgba(255,255,255,0.9)}
+}
+
+/* LETTER */
+.letter{
+    display:none;
+    background:white;
+    width:90%;
+    max-width:460px;
+    padding:32px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,0.3);
+    animation:open 0.9s ease;
+    z-index:10;
+}
+@keyframes open{
+    from{opacity:0;transform:scale(0.7)}
+    to{opacity:1;transform:scale(1)}
+}
+
+h1{
+    font-family:'Pacifico',cursive;
+    color:#e60026;
+    font-size:28px;
+}
+
+p{
+    margin-top:14px;
+    font-size:17px;
+    color:#444;
+    line-height:1.6;
+}
+
+/* SIGNATURE */
+.signature{
+    margin-top:20px;
+    font-family:'Pacifico',cursive;
+    font-size:22px;
+    color:#e60026;
+}
+
+/* BUTTONS */
+.buttons{margin-top:20px}
+button{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+#yes{
+    background:#e60026;
+    color:white;
+}
+#yes:hover{transform:scale(1.1)}
+#no{
+    background:#ddd;
+    color:#444;
+}
+
+/* PETALS */
+.petal{
+    position:absolute;
+    top:-50px;
+    font-size:26px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* GLITTER */
+.glitter{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation:twinkle 2s infinite;
+}
+@keyframes twinkle{
+    0%,100%{opacity:0.2}
+    50%{opacity:1}
+}
+
+/* HUG */
+.hug{
+    font-size:60px;
+    animation:hug 1.5s ease infinite;
+}
+@keyframes hug{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.2)}
+    100%{transform:scale(1)}
+}
+
+/* FLOWERS */
+.flowers{
+    font-size:40px;
+    animation:bloom 1.5s ease forwards;
+}
+@keyframes bloom{
+    from{transform:scale(0)}
+    to{transform:scale(1.4)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+<source src="https://dl.dropboxusercontent.com/scl/fi/2e8x0f7z5u4l6z8xq0b9n/I-Like-Me-Better-Lauv.mp3?raw=1" type="audio/mpeg">
+</audio>
+
+<!-- BACKGROUND HEARTS -->
+<div class="bg">
+<span style="left:10%">❤️</span>
+<span style="left:25%">💖</span>
+<span style="left:40%">💕</span>
+<span style="left:60%">💘</span>
+<span style="left:75%">💓</span>
+<span style="left:90%">❤️</span>
+</div>
+
+<!-- ENVELOPE -->
+<div class="envelope" onclick="openLetter()">💌</div>
+
+<!-- LETTER -->
+<div class="letter" id="letter">
+<h1>Hello Mr. Aniket Tokas 💕</h1>
+
+<p>
+It’s me — <b>Bhumi</b> 😊  
+Your one and only,  
+only-only love forever 🤭💗
+</p>
+
+<p>
+So today is Propose Day 💌  
+I didn’t ask you all day…  
+but now it’s time 😌✨
+</p>
+
+<p>
+Everything feels cuter with you around 💕  
+So tell me…
+</p>
+
+<p style="font-weight:600">
+Will you be my Valentine? 💝
+</p>
+
+<div class="buttons">
+<button id="yes" onclick="yes()">Yes 💖</button>
+<button id="no" onclick="no()">No 🙈</button>
+</div>
+
+<div class="signature">
+Yours, Bhumi ❤️❤️❤️
+</div>
+</div>
+
+<script>
+let noCount=0;
+const noTexts=[
+"Are you sure? 😶",
+"Really sure?? 🥺",
+"Are you really really sure? 😳",
+"Think again 😌",
+"Okay… last chance 🙈"
+];
+
+function openLetter(){
+    document.querySelector(".envelope").style.display="none";
+    document.getElementById("letter").style.display="block";
+}
+
+function no(){
+    const btn=document.getElementById("no");
+    btn.innerText=noTexts[noCount % noTexts.length];
+    noCount++;
+}
+
+function yes(){
+    document.body.innerHTML=`
+    <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#ff1e56,#ff758c,#ffb6c1);
+        color:white;
+        font-family:'Pacifico',cursive;
+        text-align:center;
+    ">
+        <div class="flowers">💐🌸🌹🌷💐</div>
+        <div class="hug">🤗💞🤗</div>
+        <h1 style="font-size:34px;margin-top:15px">
+            You are my Valentine 💖
+        </h1>
+        <p style="font-family:'Quicksand',sans-serif;font-size:22px;margin-top:10px">
+            Love you so much 💕
+        </p>
+    </div>`;
+}
+
+/* PETALS */
+setInterval(()=>{
+    const p=document.createElement("div");
+    p.className="petal";
+    p.innerText="🌹";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=4+Math.random()*4+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),9000);
+},160);
+
+/* GLITTER */
+setInterval(()=>{
+    const g=document.createElement("div");
+    g.className="glitter";
+    g.style.left=Math.random()*100+"vw";
+    g.style.top=Math.random()*100+"vh";
+    document.body.appendChild(g);
+    setTimeout(()=>g.remove(),2000);
+},120);
+</script>
+
+</body>
+</html>
